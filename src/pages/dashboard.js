@@ -15,8 +15,9 @@ const Dashboard = () => {
 
   const usersPerPage = 5;
 
-  const users = data?.users || [];
-
+const users = useMemo(() => {
+  return data.filter(user => user.active);
+}, [data]);
   const filteredUsers = useMemo(() => {
     return users.filter((u) =>
       u.firstName.toLowerCase().includes(debouncedSearch.toLowerCase())
